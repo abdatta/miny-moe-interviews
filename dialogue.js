@@ -1,4 +1,3 @@
-// Fictional conversations.
 const dialogue={
   "Sarah": [
     "Hi Sarah, it's Tanish, good to see you again, and thanks for making the time. As Maya probably mentioned, I'm working on a class project at Anderson with a few teammates, and we're trying to learn how parents actually go about choosing toys and things for their kids to do. I'm not selling anything, there are no right or wrong answers, and \"I don't know\" or \"I don't really think about it\" is just as useful to me. I'd expect us to talk for about half an hour, I'll only use what you say for the class project, and you can skip anything or stop whenever you like. Does that all sound okay to you, and are you happy to get started?",
