@@ -23,6 +23,15 @@ a.card>small,.bubble b,.bio small{color:#405b52}
 a.card:focus-visible,nav a:focus-visible{outline:3px solid #236451;outline-offset:3px}
 a.card .compact{color:#2d453f}
 @media(prefers-reduced-motion:reduce){.card,.read{transition:none}}
+a.card,.bio{box-shadow:inset 0 0 0 1px #25443c14,0 3px 0 #25443c22,0 6px 14px #25443c0b}
+nav{gap:9px;padding:13px 0 16px;border:0;background:#faf9f3}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;background:#fffdf7;border:1px solid #25443c29;border-radius:15px;box-shadow:0 3px 0 #25443c24,0 5px 10px #25443c0c;text-decoration:none;font-weight:700;transition:transform .15s}
+nav a:nth-child(2){background:#236451;color:white;box-shadow:0 3px 0 #184638,0 5px 10px #25443c14}
+nav a:last-child{background:var(--next)}
+nav a:hover{transform:translateY(-1px)}nav a:active{transform:translateY(2px);box-shadow:none}
+.bio{margin-top:6px}.bubble{box-shadow:0 2px 5px #25443c0c}
+@media(max-width:640px){nav{gap:7px}nav a{flex:1 0 auto;padding:8px 5px;font-size:clamp(11px,3.3vw,14px);border-radius:13px}}
+@media(max-width:350px){nav{gap:4px}nav a{padding:7px 2px}}
 </style>
 <header><a href="#"> <i></i>Minimo</a></header>
 <main id="page"></main>
@@ -45,7 +54,7 @@ if(idx<0){
 page.innerHTML='<div class="intro"><h1><small>Tanish asks</small>Who picks the <span>toys?</span></h1><p class="compact">Five perspectives on choosing toys, from three parents, a pediatric therapist and a grandmother.</p><p class="full">Tanish, a UCLA Anderson MBA student, explores what makes a toy worth buying and what brings a child back to it. Meet three parents, a pediatric occupational therapist and a grandmother.</p></div><div class="grid">'+people.map(([n,r,c,b,q,k,s],i)=>'<a class="card" style="--tone:'+c+'" href="'+link(n)+'"><div class="row"><small>0'+(i+1)+' / 05</small>'+art(s)+'</div><h2>'+n+'</h2><small>'+r+'</small><p>'+b+'</p><span class="compact">'+shortQuestions[i]+'</span><strong>'+q+'</strong><span class="read">Read ↗</span></a>').join('')+'<section class="card host"><div class="row"><small>Interviewer</small>'+art('<path fill="#e8bb61" d="M12 10H88V60H50L28 78V60H12Z"/><path d="M31 30H69M31 42H56"/>')+'</div><h2>Tanish</h2><small>UCLA Anderson · MBA</small><p>In these scenarios, Tanish draws on a background in consumer product management. He starts with a recent purchase and asks what happened next.</p><p>Only then does he introduce the Minimo idea — browsing toys by skill, with specialist input and a short play guide.</p></section></div>'
 }else{
 let [n,r,c,b,q,k]=people[idx],next=people[(idx+1)%5][0]
-page.innerHTML='<article style="--tone:'+c+'"><progress aria-label="Reading progress" max="1"></progress><nav><a href="#">← Personas</a><a href="'+link(n)+(section? '':'/idea')+'">'+(section?'Start ↑':'Toy concept ↓')+'</a><a href="'+link(next)+'">'+next+' →</a></nav><div class="bio"><small>'+r+' · '+dialogue[n].length/2+' exchanges</small><h1>'+n+'</h1><p>'+b+'</p><b>'+q+'</b></div><div id="chat"></div><a class="row end" href="'+link(next)+'">Next conversation · '+next+' <span>→</span></a></article>'
+page.innerHTML='<article style="--tone:'+c+'"><progress aria-label="Reading progress" max="1"></progress><nav style="--next:'+people[(idx+1)%5][2]+'"><a href="#">← Personas</a><a href="'+link(n)+(section? '':'/idea')+'">'+(section?'Start ↑':'Toy concept ↓')+'</a><a href="'+link(next)+'">'+next+' →</a></nav><div class="bio"><small>'+r+' · '+dialogue[n].length/2+' exchanges</small><h1>'+n+'</h1><p>'+b+'</p><b>'+q+'</b></div><div id="chat"></div><a class="row end" href="'+link(next)+'">Next conversation · '+next+' <span>→</span></a></article>'
 let chat=document.querySelector('#chat')
 dialogue[n].forEach((line,i)=>{
 if(i===k){let h=document.createElement('h3');h.textContent='Introducing the toy concept';chat.append(h)}
